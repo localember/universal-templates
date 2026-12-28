@@ -1,0 +1,127 @@
+/* Concept layer shared by V1, V2, V3. Loaded after apex.css. */
+
+:root {
+  --le-switch-h: 46px;
+  --apx-brand-deep: #b0101c;       /* white text on this = 7.15:1 */
+  --apx-brand-deep-hover: #8f0c16;
+  --apx-brand-text: #b0101c;       /* small brand-colored text on light = 7.15:1 */
+  --apx-teal-text: #0b6b62;        /* teal text on light, AA+ */
+}
+
+/* ---------- top switcher bar ---------- */
+.le-switch {
+  position: fixed; inset-inline: 0; top: 0; z-index: 200;
+  height: var(--le-switch-h);
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  padding: 0 12px;
+  background: #05080b;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-family: var(--apx-font-body);
+  color: #e2e8f0;
+  font-size: 13px;
+}
+.le-switch__label {
+  font-family: var(--apx-font-head); font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; font-size: 11px; color: #cbd5e1; white-space: nowrap;
+}
+.le-switch__links { display: flex; gap: 4px; }
+.le-switch__links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 4px 12px; border-radius: 100px;
+  color: #e2e8f0; text-decoration: none; font-weight: 500; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.le-switch__links a:hover, .le-switch__links a:focus-visible { border-color: rgba(255,255,255,0.35); color: #fff; }
+.le-switch__links a[aria-current="page"] { background: #e63946; color: #fff; font-weight: 700; background: var(--apx-brand-deep); }
+.apx-header { top: var(--le-switch-h); }
+.le-anchor { scroll-margin-top: calc(var(--le-switch-h) + 90px); }
+section[id] { scroll-margin-top: calc(var(--le-switch-h) + 80px); }
+
+@media (max-width: 640px) {
+  :root { --le-switch-h: 70px; }
+  .le-switch { flex-direction: column; gap: 2px; padding: 4px 6px; justify-content: center; }
+  .le-switch__links { width: 100%; justify-content: center; }
+  .le-switch__links a { flex: 1 1 0; min-height: 34px; padding: 4px 4px; font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .le-switch__links a { font-size: 11px; }
+}
+
+/* ---------- contrast fixes that keep the Apex look ---------- */
+.apx-btn--primary, .apx-btn--native, .apx-btn--glow, .apx-btn--nav-primary, .apx-yearsbadge {
+  background-color: var(--apx-brand-deep);
+}
+.apx-btn--primary:hover, .apx-btn--native:hover, .apx-btn--glow:hover { background-color: var(--apx-brand-deep-hover); }
+.apx-offercard { background-color: var(--apx-brand-deep); }
+.apx-offercard__sub, .apx-offercard__badge span, .apx-offercard__phone { color: #ffffff; }
+.apx-btn--offer { color: var(--apx-brand-deep); }
+.apx-eyebrow:not(.apx-eyebrow--teal-light) { color: var(--apx-brand-text); }
+.apx-band--dark .apx-eyebrow:not(.apx-eyebrow--teal-light) { color: #ff8a90; }
+.apx-card__link, .apx-teamcard__link, .apx-teamcard__role { color: var(--apx-brand-text); }
+.apx-teamcard__creds, .apx-feature__icon { color: var(--apx-teal-text); }
+.apx-btn--footer-phone { border-color: #ff8a90; color: #ff8a90; }
+.apx-footer__linklist a.apx-footer__linklist--more { color: #ff8a90; }
+.apx-storycard__label {
+  font-family: var(--apx-font-head); font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--apx-brand-text); margin-bottom: 12px;
+}
+.apx-storycard__text { font-style: normal; }
+
+/* ---------- demo map panel (replaces the embedded Google map) ---------- */
+.le-map {
+  position: relative; width: 100%; aspect-ratio: 4 / 3.4; border-radius: 28px; overflow: hidden;
+  background: #e8edf3; border: 1px solid #e2e8f0;
+}
+.le-map svg.le-map__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.le-map__card {
+  position: absolute; left: 18px; bottom: 18px; right: 18px;
+  display: flex; gap: 14px; align-items: center;
+  background: #ffffff; border-radius: 16px; padding: 14px 16px;
+  box-shadow: 0 16px 40px rgba(10,15,20,0.16);
+}
+.le-map__pin {
+  flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--apx-brand-deep); color: #fff;
+}
+.le-map__name { font-family: var(--apx-font-head); font-weight: 700; color: #0a0f14; font-size: 16px; }
+.le-map__addr { color: #4a5568; font-size: 14px; line-height: 1.45; }
+
+/* ---------- footer demo note ---------- */
+.le-demonote { color: #cbd5e1; font-size: 13px; margin-top: 14px; max-width: 420px; line-height: 1.6; }
+
+/* ---------- mobile menu button lines ---------- */
+.apx-menu-toggle > span { background: #fff; }
+.apx-header--scrolled .apx-menu-toggle > span { background: #0a0f14; }
+
+/* condition thumbnails: keep Apex 100x120 crop inside the zoom wrapper */
+.le-cond__media { flex: none; display: block; width: 100px; height: 120px; border-radius: 12px; overflow: hidden; }
+.le-cond__media .apx-condcard__img { width: 100%; height: 100%; display: block; }
+.le-cond__arrow { display: none; }
+.le-cred, .le-cred__text { text-align: left; }
+.le-credgrid { text-align: left; }
+.le-hours td { white-space: nowrap; }
+.le-step { text-align: left; }
+
+/* ---------- QA fixes (Dec 28): scrolled header phone contrast + 44px mobile tap targets ---------- */
+.apx-header--scrolled .apx-btn--nav-phone { color: var(--apx-steel); }
+.apx-header--scrolled .apx-btn--nav-phone:hover { color: #ffffff; }
+
+@media (max-width: 900px) {
+  .apx-header__brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .apx-btn--nav-phone { min-width: 44px; min-height: 44px; }
+  .apx-card__link, .apx-teamcard__link {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .apx-card__link { margin-top: 6px; }
+  .apx-teamcard__link { margin-top: 2px; }
+  .apx-footer__linklist a, .apx-footer__legallinks a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .apx-footer__linklist li { line-height: 1.4; }
+}
+@media (max-width: 640px) {
+  :root { --le-switch-h: 76px; }
+  .le-switch { padding: 2px 6px; gap: 0; }
+  .le-switch__label { line-height: 24px; }
+  .le-switch__links a { min-height: 44px; }
+}

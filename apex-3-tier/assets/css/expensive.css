@@ -1,0 +1,204 @@
+/* V3: Expensive Layer. All motion is transform/opacity, GPU friendly, and fully disabled for reduced motion. */
+
+.le-v3 { --le-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* scroll progress accent bar */
+.le-progress { position: fixed; top: var(--le-switch-h); left: 0; right: 0; height: 3px; z-index: 210; pointer-events: none; }
+.le-progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #e63946, #ff8a90 60%, #5eead4); }
+
+/* glassmorphic sticky header on scroll */
+.le-v3 .apx-header { transition: background-color 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; }
+.le-v3 .apx-header--scrolled {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+  box-shadow: 0 10px 30px rgba(10, 15, 20, 0.08);
+}
+.le-v3 .apx-header:not(.apx-header--scrolled) { background: rgba(10, 15, 20, 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+/* ---------- animated backgrounds on dark editorial sections ---------- */
+.le-v3 .apx-hero, .le-v3 .le-ambient { position: relative; overflow: hidden; isolation: isolate; }
+.le-v3 .apx-hero::after, .le-v3 .le-ambient::after {
+  content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 18% 28%, rgba(230, 57, 70, 0.26) 0%, transparent 70%),
+    radial-gradient(34% 40% at 82% 18%, rgba(13, 148, 136, 0.22) 0%, transparent 70%),
+    radial-gradient(40% 44% at 70% 86%, rgba(230, 57, 70, 0.16) 0%, transparent 70%),
+    radial-gradient(30% 36% at 30% 80%, rgba(94, 234, 212, 0.10) 0%, transparent 70%);
+  filter: blur(10px);
+  animation: leDrift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.le-v3 .le-ambient::after { animation-duration: 32s; animation-direction: alternate-reverse; }
+@keyframes leDrift {
+  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+  100% { transform: translate3d(-2%, 3%, 0) scale(1.02); }
+}
+/* architectural light beams */
+.le-v3 .apx-hero .apx-band__inner, .le-v3 .le-ambient .apx-band__inner { position: relative; z-index: 1; }
+.le-v3 .apx-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.045) 46%, transparent 54%),
+    linear-gradient(115deg, transparent 58%, rgba(255,138,144,0.05) 64%, transparent 72%);
+  background-size: 220% 100%;
+  animation: leBeam 18s linear infinite;
+}
+@keyframes leBeam { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+/* fine grain overlay */
+.le-v3 .apx-hero .le-grain, .le-grain {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- hero media: ambient looping video + vignette ---------- */
+.le-v3 .apx-hero__frame { position: relative; }
+.le-v3 .le-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1200ms ease; }
+.le-v3 .le-hero-video.is-playing { opacity: 1; }
+.le-v3 .le-hero-poster { animation: leKen 22s ease-in-out infinite alternate; will-change: transform; }
+@keyframes leKen { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.5%, -1%, 0); } }
+.le-v3 .le-hero-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(10,15,20,0.55) 100%), linear-gradient(180deg, transparent 60%, rgba(10,15,20,0.35)); }
+.le-v3 .apx-hero__frame { box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.06); }
+
+/* ---------- kinetic hero entrance ---------- */
+.le-js .le-v3 .le-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.le-js .le-v3 .le-line__in { display: inline-block; transform: translateY(110%); animation: leLineUp 1000ms var(--le-ease) forwards; }
+.le-js .le-v3 .le-line:nth-child(2) .le-line__in { animation-delay: 140ms; }
+@keyframes leLineUp { to { transform: translateY(0); } }
+.le-v3 .le-sweep {
+  background-image: linear-gradient(100deg, #e63946 0%, #e63946 40%, #ffd1d4 50%, #e63946 60%, #e63946 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.le-js .le-v3 .le-sweep { animation: leSweep 1800ms var(--le-ease) 700ms both; }
+@keyframes leSweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.le-js .le-v3 .le-hero-pill, .le-js .le-v3 .le-hero-tag, .le-js .le-v3 .le-hero-lead, .le-js .le-v3 .le-hero-cta, .le-js .le-v3 .le-hero-media {
+  opacity: 0; transform: translateY(22px); animation: leFadeUp 900ms var(--le-ease) forwards;
+}
+.le-js .le-v3 .le-hero-pill { animation-delay: 80ms; }
+.le-js .le-v3 .le-hero-tag { animation-delay: 420ms; }
+.le-js .le-v3 .le-hero-lead { animation-delay: 540ms; }
+.le-js .le-v3 .le-hero-cta { animation-delay: 660ms; }
+.le-js .le-v3 .le-hero-media { animation-delay: 300ms; transform: translateY(28px) scale(0.98); }
+@keyframes leFadeUp { to { opacity: 1; transform: none; } }
+
+/* ---------- marquee ---------- */
+.le-marquee { background: #0a0f14; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); overflow: hidden; padding: 18px 0; position: relative; }
+.le-marquee::before, .le-marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 90px; z-index: 2; pointer-events: none; }
+.le-marquee::before { left: 0; background: linear-gradient(90deg, #0a0f14, transparent); }
+.le-marquee::after { right: 0; background: linear-gradient(270deg, #0a0f14, transparent); }
+.le-marquee__track { display: flex; width: max-content; animation: leMarquee 38s linear infinite; will-change: transform; }
+.le-marquee:hover .le-marquee__track, .le-marquee:focus-within .le-marquee__track { animation-play-state: paused; }
+.le-marquee__list { display: flex; list-style: none; margin: 0; padding: 0; }
+.le-marquee__item { display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; white-space: nowrap; color: #f1f5f9; font-family: var(--apx-font-head); font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+.le-marquee__dot { width: 8px; height: 8px; border-radius: 50%; background: #e63946; box-shadow: 0 0 12px rgba(230,57,70,0.8); }
+@keyframes leMarquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---------- scroll choreography ---------- */
+.le-js .le-v3 [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 800ms var(--le-ease), transform 800ms var(--le-ease); transition-delay: var(--le-delay, 0ms); }
+.le-js .le-v3 [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- stats band ---------- */
+.le-stats { padding-block: 70px; }
+.le-statgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; width: 100%; position: relative; z-index: 1; }
+.le-stat { text-align: center; padding: 26px 16px; border-radius: 20px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); }
+.le-stat__n { font-family: var(--apx-font-head); font-weight: 800; font-size: clamp(38px, 3.6vw, 58px); line-height: 1; color: #ffffff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.le-stat__n span { background: linear-gradient(180deg, #ffffff, #ffb3b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.le-stat__l { margin-top: 10px; color: #cbd5e1; font-size: 15px; }
+
+/* ---------- clinic clips ---------- */
+.le-clipgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; width: 100%; }
+.le-clip { position: relative; margin: 0; border-radius: 22px; overflow: hidden; background: #0a0f14; aspect-ratio: 4 / 3.3; box-shadow: 0 18px 44px rgba(10,15,20,0.14); }
+.le-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--le-ease); }
+.le-clip:hover video { transform: scale(1.05); }
+.le-clip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,20,0.05) 35%, rgba(10,15,20,0.85) 100%); pointer-events: none; }
+.le-clip__play {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 2;
+  width: 68px; height: 68px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.92); color: #b0101c; display: grid; place-items: center;
+  transition: transform 300ms var(--le-ease), background-color 300ms ease;
+}
+.le-clip__play:hover { transform: translate(-50%, -50%) scale(1.08); background: #ffffff; }
+.le-clip__play svg { width: 26px; height: 26px; fill: currentColor; position: relative; z-index: 1; }
+.le-clip__play .ico-pause { display: none; }
+.le-clip.is-playing .le-clip__play .ico-play { display: none; }
+.le-clip.is-playing .le-clip__play .ico-pause { display: block; }
+.le-clip__ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,0.8); animation: lePulse 2.2s ease-out infinite; }
+@keyframes lePulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+.le-clip.is-playing .le-clip__ring { animation: none; opacity: 0; }
+.le-clip__cap { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 4px; color: #ffffff; }
+.le-clip__title { font-family: var(--apx-font-head); font-weight: 700; font-size: 20px; }
+.le-clip__text { font-size: 14px; color: #e2e8f0; }
+
+/* ---------- pointer spotlight on dark feature cards ---------- */
+.le-v3 .le-step, .le-v3 .le-stat, .le-v3 .apx-condcard { position: relative; overflow: hidden; }
+.le-v3 .le-spot { position: relative; }
+.le-v3 .le-step::before, .le-v3 .le-stat::before, .le-v3 .apx-condcard::before, .le-v3 .le-spot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 350ms ease; z-index: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 138, 144, 0.20), transparent 65%);
+}
+.le-v3 .le-spot::before { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 57, 70, 0.10), transparent 65%); }
+.le-v3 .le-step:hover::before, .le-v3 .le-stat:hover::before, .le-v3 .apx-condcard:hover::before, .le-v3 .le-spot:hover::before { opacity: 1; }
+.le-v3 .le-step > *, .le-v3 .le-stat > *, .le-v3 .apx-condcard > * { position: relative; z-index: 1; }
+.le-v3 .le-spot { transition: transform 400ms var(--le-ease), box-shadow 400ms ease; }
+.le-v3 .le-spot:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(10,15,20,0.12); }
+.le-v3 .apx-card__img { transition: transform 800ms var(--le-ease); }
+.le-v3 .apx-card { overflow: hidden; }
+.le-v3 .apx-card:hover .apx-card__img { transform: scale(1.06); }
+
+/* ---------- condition cards: image zoom + arrow slide ---------- */
+.le-v3 .apx-condcard { transition: transform 400ms var(--le-ease), border-color 300ms ease, box-shadow 400ms ease; }
+.le-v3 .apx-condcard:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
+.le-v3 .le-cond__media .apx-condcard__img { transition: transform 800ms var(--le-ease); }
+.le-v3 .apx-condcard:hover .le-cond__media .apx-condcard__img { transform: scale(1.06); }
+.le-v3 .le-cond__arrow { display: grid; place-items: center; align-self: center; flex: none; width: 34px; height: 34px; border-radius: 50%; color: #ff8a90; border: 1px solid rgba(255,138,144,0.35); transform: translateX(-6px); opacity: 0.55; transition: transform 400ms var(--le-ease), opacity 300ms ease, background-color 300ms ease; }
+.le-v3 .apx-condcard:hover .le-cond__arrow { transform: translateX(4px); opacity: 1; background: rgba(230,57,70,0.18); }
+
+/* ---------- CTA sheen + spring lift ---------- */
+.le-v3 .apx-btn--primary, .le-v3 .apx-btn--glow, .le-v3 .apx-btn--native, .le-v3 .apx-btn--offer {
+  position: relative; overflow: hidden; transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 350ms ease, background-color 250ms ease;
+}
+.le-v3 .apx-btn--primary::before, .le-v3 .apx-btn--glow::before, .le-v3 .apx-btn--native::before, .le-v3 .apx-btn--offer::before {
+  content: ""; position: absolute; z-index: 1; top: -60%; bottom: -60%; left: -80%; width: 50%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent); transform: skewX(-20deg) translateX(0);
+}
+.le-v3 .apx-btn--primary:hover, .le-v3 .apx-btn--glow:hover, .le-v3 .apx-btn--native:hover, .le-v3 .apx-btn--offer:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(176, 16, 28, 0.35); }
+.le-v3 .apx-btn--offer:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); }
+.le-v3 .apx-btn--primary:hover::before, .le-v3 .apx-btn--glow:hover::before, .le-v3 .apx-btn--native:hover::before, .le-v3 .apx-btn--offer:hover::before { animation: leSheen 800ms var(--le-ease); }
+@keyframes leSheen { from { transform: skewX(-20deg) translateX(0); } to { transform: skewX(-20deg) translateX(420%); } }
+.le-v3 .apx-btn--ghost { transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 250ms ease; }
+.le-v3 .apx-btn--ghost:hover { transform: translateY(-3px); }
+
+/* ---------- FAQ animated details ---------- */
+.le-v3 .le-faq { transition: border-color 300ms ease, box-shadow 300ms ease; }
+.le-v3 .le-faq[open] { border-color: rgba(230,57,70,0.35); box-shadow: 0 14px 34px rgba(10,15,20,0.06); }
+.le-v3 .le-faq__icon { transition: transform 400ms var(--le-ease); }
+.le-v3 .le-faq__icon::after { display: block !important; transition: transform 400ms var(--le-ease), opacity 300ms ease; }
+.le-v3 .le-faq[open] .le-faq__icon { transform: rotate(135deg); }
+.le-v3 .le-faq__a { overflow: hidden; }
+.le-v3 .le-faq.is-animating .le-faq__a { transition: height 420ms var(--le-ease), opacity 320ms ease; }
+
+/* team + review hover lift */
+.le-v3 .apx-teamcard, .le-v3 .apx-storycard, .le-v3 .le-cred { transition: transform 400ms var(--le-ease), box-shadow 400ms ease; }
+.le-v3 .apx-teamcard:hover, .le-v3 .apx-storycard:hover, .le-v3 .le-cred:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(10,15,20,0.10); }
+.le-v3 .apx-teamcard { overflow: hidden; }
+.le-v3 .apx-teamcard__photo { transition: transform 800ms var(--le-ease); }
+.le-v3 .apx-teamcard:hover .apx-teamcard__photo { transform: scale(1.05); }
+
+@media (max-width: 900px) {
+  .le-statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .le-clipgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .le-marquee__item { font-size: 13px; padding: 0 18px; }
+  .le-stats { padding-block: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-v3 *, .le-v3 *::before, .le-v3 *::after { animation: none !important; transition: none !important; }
+  .le-js .le-v3 [data-reveal], .le-js .le-v3 .le-hero-pill, .le-js .le-v3 .le-hero-tag, .le-js .le-v3 .le-hero-lead, .le-js .le-v3 .le-hero-cta, .le-js .le-v3 .le-hero-media, .le-js .le-v3 .le-line__in { opacity: 1 !important; transform: none !important; }
+  .le-v3 .le-hero-video { display: none; }
+  .le-marquee__track { transform: none; }
+}
