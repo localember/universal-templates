@@ -1,0 +1,29 @@
+/* AIO and SEO layer additions (V2 and V3). Same Spine Design visual system. */
+.answer{font-size:17px;line-height:1.7}
+.hero .answer{color:#cbd5e1}
+.entity-line{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 28px;padding:0}
+.entity-line li{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:#e2e8f0;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.04)}
+.entity-line li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.creds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cred{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+.cred__ico{width:48px;height:48px;border-radius:14px;background:rgba(58,146,218,.12);color:var(--blue-deep);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.cred h3{font-size:20px;margin-bottom:8px}
+.cred p{font-size:15.5px;margin:0}
+.cred ul{margin-top:12px;display:grid;gap:6px}
+.cred li{display:flex;gap:8px;font-size:15px;align-items:flex-start}
+.cred li svg{color:var(--blue-deep);flex:none;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step}
+.step{position:relative;background:var(--mist);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px 28px}
+.step__n{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--blue-deep);color:#fff;font-family:var(--head);font-weight:800;font-size:22px;margin-bottom:18px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{font-size:15.5px;margin:0}
+.nap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nap__box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px}
+.nap__box h3{font-size:16px;letter-spacing:0;margin-bottom:8px}
+.nap__box address{font-style:normal;line-height:1.6}
+.nap__box a{color:var(--blue-deep);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.nap__box table{border-collapse:collapse;width:100%;font-size:14.5px}
+.nap__box td{padding:3px 0}
+.nap__box td:last-child{text-align:right;color:#334155}
+@media (max-width:900px){.creds-grid,.steps{grid-template-columns:1fr}}
+@media (max-width:600px){.nap{grid-template-columns:1fr}}
