@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Template #1: BRAND SWAP TOKENS (one file)
+   --------------------------------------------------------------------------
+   To rebrand for any GrowGonstead or regular Local Ember client, edit ONLY the
+   values in this file. Every color, font and radius in styles.css reads from
+   these tokens.
+
+   Contrast rules (checked Dec 28, 2026):
+   - Primary CTA: --brand-cta with --brand-cta-text must be >= 7:1.
+     Default gold #F5B800 + ink #1A1A1A = 9.73:1.
+     If a client accent is used instead, verify >= 7:1. NEVER white text on
+     gold, yellow or light goldenrod.
+   - --brand-primary is the dark authority color (hero, footer, dark bands).
+     White text on it must be >= 7:1.
+   - --brand-secondary is used for eyebrows, links and icons on light surfaces
+     and must be >= 4.5:1 on white and on --surface-tint.
+   - --brand-highlight is a light accent used ONLY on dark surfaces
+     (highlighted word in the H1, icons on navy). Must be >= 4.5:1 on
+     --brand-primary.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand colors (swap per client) ---- */
+  --brand-primary: #0F2A43;        /* deep navy: hero, footer, authority bands */
+  --brand-primary-deep: #0A1E31;   /* darker navy: concept bar, video frames */
+  --brand-primary-soft: #173A5A;   /* raised panels on navy */
+  --brand-secondary: #1F5F6B;      /* teal: eyebrows, links, icons on light */
+  --brand-highlight: #8FD3C7;      /* light aqua: accents on navy only */
+  --brand-cta: #F5B800;            /* primary CTA fill (default gold) */
+  --brand-cta-hover: #FFC61F;      /* primary CTA hover fill */
+  --brand-cta-text: #1A1A1A;       /* primary CTA label (never white on gold) */
+
+  /* ---- Surfaces ---- */
+  --surface: #FFFFFF;
+  --surface-tint: #F3F6F8;         /* alternating soft section background */
+  --surface-tint-2: #E7EEF1;       /* card insets, subtle panels */
+  --line: #D8E1E6;                /* borders and dividers */
+
+  /* ---- Text ---- */
+  --ink: #14202B;                 /* headings */
+  --body: #33414D;                /* body copy on light */
+  --on-dark: #FFFFFF;             /* headings on navy */
+  --on-dark-body: #D5E0E8;         /* body copy on navy */
+  --on-dark-muted: #AFC2D0;        /* small labels on navy */
+  --star: #F5B800;                /* stars on dark surfaces */
+  --star-deep: #8A6400;           /* stars on light surfaces */
+
+  /* ---- Typography (swap per client; keep self-hosted) ---- */
+  --font-heading: "Fraunces", "Source Serif Pro", Georgia, serif;
+  --font-body: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-weight: 560;
+  --heading-tracking: -0.012em;
+
+  /* ---- Shape ---- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(15, 42, 67, 0.05), 0 12px 32px -16px rgba(15, 42, 67, 0.22);
+  --shadow-float: 0 24px 60px -24px rgba(10, 30, 49, 0.45);
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-y: clamp(64px, 8vw, 112px);
+  --mobile-bar-h: 76px;
+}
+
+/* --------------------------------------------------------------------------
+   OPTIONAL PRESET: GrowGonstead clients.
+   Add class="preset-growgonstead" on <body> to use this calmer, heritage
+   palette, or copy the values into :root. Gold CTA stays the default.
+   Contrast: white on #12352C = 13.3:1, #2C5F4E on white = 7.3:1,
+   #A9D8BF on #12352C = 8.6:1.
+   -------------------------------------------------------------------------- */
+.preset-growgonstead {
+  --brand-primary: #12352C;
+  --brand-primary-deep: #0C241E;
+  --brand-primary-soft: #1B463A;
+  --brand-secondary: #2C5F4E;
+  --brand-highlight: #A9D8BF;
+  --surface-tint: #F4F6F2;
+  --surface-tint-2: #E8EEE7;
+  --line: #D9E2DA;
+}
