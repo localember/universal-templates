@@ -1,83 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Concept by Local Ember. Three Apex homepage tiers: Baseline Apex, Apex plus AIO and SEO, and Apex plus the Expensive Layer.">
+<meta name="description" content="Concept by Local Ember. Three Apex homepage tiers on the Spine Design baseline: Baseline, plus AIO and SEO, and plus the Expensive Layer.">
 <title>Apex 3-Tier Homepage Concept | Concept by Local Ember</title>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Outfit_Local.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/DMSans_Local.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/apex-fonts.css">
-<link rel="stylesheet" href="assets/css/apex.css">
-<link rel="stylesheet" href="assets/css/concept.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 40%27%3E%3Cpath d=%27M17 3c-5 6 5 10 0 16s5 10 0 17%27 fill=%27none%27 stroke=%27%233A92DA%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/sd-base.css">
 <style>
-.lx { background: #0a0f14; color: #e2e8f0; min-height: 100vh; }
-.lx-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 22px 24px; }
-.lx-top img { height: 44px; width: auto; }
-.lx-top__label { font-family: var(--apx-font-head); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; color: #cbd5e1; }
-.lx-hero { max-width: 1240px; margin: 0 auto; padding: 48px 24px 28px; text-align: center; }
-.lx-eyebrow { font-family: var(--apx-font-head); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; color: #5eead4; margin-bottom: 16px; }
-.lx-hero h1 { font-family: var(--apx-font-head); font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; color: #ffffff; margin: 0 0 18px; letter-spacing: -0.02em; }
-.lx-hero h1 span { color: #ff5a64; }
-.lx-hero p { max-width: 720px; margin: 0 auto; font-size: 18px; line-height: 1.65; color: #cbd5e1; }
-.lx-grid { max-width: 1240px; margin: 0 auto; padding: 28px 24px 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.lx-card { display: flex; flex-direction: column; background: #111820; border: 1px solid rgba(255,255,255,0.09); border-radius: 24px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
-.lx-card:hover, .lx-card:focus-visible { transform: translateY(-6px); border-color: rgba(255,90,100,0.55); box-shadow: 0 28px 60px rgba(0,0,0,0.45); }
-.lx-card:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
-.lx-card__media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #1a2332; }
-.lx-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
-.lx-card__num { position: absolute; left: 18px; top: 18px; font-family: var(--apx-font-head); font-weight: 800; font-size: 15px; color: #ffffff; background: var(--apx-brand-deep); border-radius: 100px; padding: 8px 14px; }
-.lx-card__body { display: flex; flex-direction: column; gap: 14px; padding: 26px 26px 28px; flex: 1; }
-.lx-card__title { font-family: var(--apx-font-head); font-weight: 700; font-size: 26px; color: #ffffff; }
-.lx-card__desc { font-size: 16px; line-height: 1.6; color: #cbd5e1; }
-.lx-card__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.lx-card__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: #e2e8f0; }
-.lx-card__list svg { flex: none; margin-top: 4px; color: #5eead4; }
-.lx-card__cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 100px; background: var(--apx-brand-deep); color: #ffffff; font-weight: 700; font-size: 16px; }
-.lx-foot { border-top: 1px solid rgba(255,255,255,0.08); }
-.lx-foot p { max-width: 1240px; margin: 0 auto; padding: 22px 24px 30px; font-size: 14px; line-height: 1.6; color: #94a3b8; }
-@media (max-width: 960px) { .lx-grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; } }
-@media (max-width: 480px) { .lx-hero { padding-top: 28px; } .lx-hero p { font-size: 16px; } .lx-card__body { padding: 22px 20px 24px; } }
-@media (prefers-reduced-motion: reduce) { .lx-card { transition: none; } }
+.lx{background:#0a0f14;color:#94a3b8;min-height:100vh}
+.lx-hero{position:relative;isolation:isolate;overflow:hidden;padding:80px 0 40px;text-align:center}
+.lx-hero h1{color:#fff;font-size:clamp(36px,4.6vw,60px);letter-spacing:-1.5px;margin:14px 0 18px}
+.lx-hero p{max-width:720px;margin:0 auto;font-size:18px}
+.lx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 0 90px}
+.lx-card{display:flex;flex-direction:column;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden;text-decoration:none;color:#cbd5e1;transition:transform .3s,border-color .3s}
+.lx-card:hover{transform:translateY(-6px);border-color:rgba(90,173,224,.5)}
+.lx-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.lx-card__b{padding:22px}
+.lx-card__k{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#5AADE0}
+.lx-card h2{color:#fff;font-size:24px;margin:8px 0 10px}
+.lx-card p{font-size:15px;margin:0 0 16px}
+.lx-card .go{color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.lx-foot{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;text-align:center;font-size:13px}
+@media (max-width:900px){.lx-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
 </style>
 </head>
 <body class="lx">
-<header class="lx-top">
-  <img src="assets/img/logo-white.svg" alt="Apex Spine &amp; Chiropractic" width="170" height="44">
-  <span class="lx-top__label">Concept by Local Ember</span>
-</header>
-<main>
-  <section class="lx-hero">
-    <div class="lx-eyebrow">Apex Homepage Concept</div>
-    <h1>Three tiers of the <span>Apex homepage</span></h1>
-    <p>Start with the current Apex design, then see what the AIO and SEO updates add, and finally the Expensive Layer with premium motion and animated backgrounds. Use the switcher at the top of each page to move between tiers.</p>
-  </section>
-  <section class="lx-grid" aria-label="Concept tiers"><a class="lx-card" href="v1-baseline/">
-        <span class="lx-card__media"><img src="assets/img/hero-portrait.webp" alt="" width="760" height="950" loading="lazy" decoding="async"><span class="lx-card__num">01</span></span>
-        <span class="lx-card__body">
-          <span class="lx-card__title">Baseline Apex</span>
-          <span class="lx-card__desc">The current Apex homepage as it stands today: dark hero, trust row, service and condition cards, team, reviews, and the Apex FAQ accordion.</span>
-          <ul class="lx-card__list"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Current Apex layout and styling</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Apex FAQ accordion</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Static, no added motion</span></li></ul>
-          <span class="lx-card__cta">Open Baseline Apex <span aria-hidden="true">&rarr;</span></span>
-        </span>
-      </a><a class="lx-card" href="v2-aio-seo/">
-        <span class="lx-card__media"><img src="assets/img/why-portrait.webp" alt="" width="760" height="1013" loading="lazy" decoding="async"><span class="lx-card__num">02</span></span>
-        <span class="lx-card__body">
-          <span class="lx-card__title">+ AIO &amp; SEO</span>
-          <span class="lx-card__desc">Everything in Baseline Apex, plus answer-first copy that names the clinic and city, credentials, a first-visit steps section, visible address and hours, and structured data.</span>
-          <ul class="lx-card__list"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Answer-first hero and section copy</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Doctor credentials and first-visit steps</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>JSON-LD graph with FAQPage</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Native details FAQ, address and office hours</span></li></ul>
-          <span class="lx-card__cta">Open + AIO &amp; SEO <span aria-hidden="true">&rarr;</span></span>
-        </span>
-      </a><a class="lx-card" href="v3-expensive/">
-        <span class="lx-card__media"><img src="assets/img/clip-movement-poster.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lx-card__num">03</span></span>
-        <span class="lx-card__body">
-          <span class="lx-card__title">+ Expensive Layer</span>
-          <span class="lx-card__desc">Everything in the AIO and SEO tier, plus the premium motion layer: kinetic hero reveal, ambient hero video, animated backgrounds, marquee, scroll reveals, counters, and clinic clips.</span>
-          <ul class="lx-card__list"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Masked hero headline reveal and color sweep</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Animated gradient backgrounds and hero video</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Infinite highlights marquee</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Staggered scroll reveals and stat counters</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Clinic video clips and hover polish</span></li></ul>
-          <span class="lx-card__cta">Open + Expensive Layer <span aria-hidden="true">&rarr;</span></span>
-        </span>
-      </a></section>
+<div class="le-switch"><div class="le-switch__in"><span class="le-switch__label">Concept by Local Ember</span><nav aria-label="Concept tiers"><a href="v1-baseline/">01 Baseline</a><a href="v2-aio-seo/">02 + AIO &amp; SEO</a><a href="v3-expensive/">03 + Expensive Layer</a></nav></div></div>
+<main class="wrap">
+<section class="lx-hero"><div class="bgfx" aria-hidden="true"><span class="grain"></span></div><span class="eyebrow" style="color:#5AADE0">Apex Spine &amp; Chiropractic</span><h1>Apex 3-Tier <span class="accent">Homepage Concept</span></h1><p>Start with the current Apex baseline matched to Spine Design, then see what the AIO and SEO updates add, and finally the Expensive Layer with premium motion and animated backgrounds.</p></section>
+<section class="lx-grid" aria-label="Concept tiers"><a class="lx-card" href="v1-baseline/"><img src="screenshots/v1-desktop-1440-hero.png" width="1440" height="900" alt="01 Baseline desktop preview" loading="lazy" decoding="async"><span class="lx-card__b"><span class="lx-card__k">01 Baseline</span><h2>Spine Design Baseline</h2><p>The current Apex homepage matched to spinedesignchiro.com: dark hero with a tall portrait frame, blue accents, and the same section order.</p><span class="go">Open 01 Baseline <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="lx-card" href="v2-aio-seo/"><img src="screenshots/v2-desktop-1440-hero.png" width="1440" height="900" alt="02 + AIO &amp; SEO desktop preview" loading="lazy" decoding="async"><span class="lx-card__b"><span class="lx-card__k">02 + AIO &amp; SEO</span><h2>AIO &amp; SEO Layer</h2><p>The same baseline upgraded with JSON-LD, answer-first copy, credentials, first-visit steps, local NAP and hours, and native FAQs.</p><span class="go">Open 02 + AIO &amp; SEO <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="lx-card" href="v3-expensive/"><img src="screenshots/v3-desktop-1440-hero.png" width="1440" height="900" alt="03 + Expensive Layer desktop preview" loading="lazy" decoding="async"><span class="lx-card__b"><span class="lx-card__k">03 + Expensive Layer</span><h2>Expensive Layer</h2><p>Everything in tier 02 plus animated dark backgrounds, a looping portrait hero video, headline reveal, marquee, scroll reveals, counters, and clinic clips.</p><span class="go">Open 03 + Expensive Layer <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></section>
 </main>
 <footer class="lx-foot"><p>Concept by Local Ember. Apex Spine &amp; Chiropractic, its doctors, reviews, address, and phone number are demo content for template review.</p></footer>
 </body>
