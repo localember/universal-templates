@@ -49,7 +49,7 @@ p{margin:0 0 1em}
 
 /* hero */
 .hero{position:relative;min-height:640px;color:#fff;display:flex;align-items:center;overflow:hidden;background:var(--ink)}
-.hero .bg{position:absolute;inset:0;z-index:0;background:url(img/hero-poster.svg) center/cover no-repeat;animation:kb 16s ease-in-out infinite alternate}
+.hero .bg{position:absolute;inset:0;z-index:0;background:none center/cover no-repeat;animation:kb 16s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
 @media (prefers-reduced-motion:reduce){.hero .bg{animation:none}}
 .hero .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(34,31,32,.92) 0%,rgba(34,31,32,.72) 45%,rgba(34,31,32,.25) 100%)}
