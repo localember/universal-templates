@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Local Ember Flagship Design System | Two-Brand Proof</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:ital,wght@0,600;1,500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "DM Sans", system-ui, sans-serif;
+      background: radial-gradient(70% 80% at 15% 10%, rgba(58,146,218,0.16), transparent 60%), #0A0F14;
+      color: #F8FAFC; min-height: 100vh; display: grid; place-items: center; padding: 36px 20px;
+    }
+    .wrap { width: min(1060px, 100%); }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #F5B800; margin-bottom: 12px; }
+    h1 { font-family: "Outfit", sans-serif; font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); letter-spacing: -0.03em; margin: 0 0 12px; line-height: 1.06; }
+    h1 em { font-family: "Fraunces", serif; font-style: italic; font-weight: 500; }
+    p.sub { color: #CBD5E1; max-width: 66ch; margin: 0 0 36px; font-size: 1.05rem; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
+      text-decoration: none; color: inherit; transition: transform 280ms cubic-bezier(0.22,1,0.36,1), border-color 280ms;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #F5B800; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 20%; }
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .pill { display: inline-flex; width: fit-content; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+    .pill--sd { background: rgba(58, 146, 218, 0.22); color: #93C5FD; }
+    .pill--pw { background: rgba(45, 147, 80, 0.24); color: #86EFAC; }
+    .card h2 { font-family: "Outfit", sans-serif; font-size: 1.55rem; margin: 0; }
+    .card p { margin: 0; color: #CBD5E1; font-size: 0.94rem; line-height: 1.55; }
+    .cta {
+      margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 800; color: #F5B800; font-size: 0.96rem;
+    }
+    footer { margin-top: 36px; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: #94A3B8; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">Local Ember Flagship Homepage System</div>
+    <h1>One dynamic design system, <em>two distinct</em> clinic brands.</h1>
+    <p class="sub">Both homepages below run on the exact same shared system.css and system.js foundation, flexing through per-client palette, typography, geometry, StoryBrand narrative, and real clinic media.</p>
+
+    <div class="grid">
+      <a class="card" href="spine-design/index.html">
+        <img src="spine-design/assets/img/real-team.webp" alt="Spine Design Chiropractic Jupiter FL">
+        <div class="card-body">
+          <span class="pill pill--sd">Coastal-Modern | Outfit + Blue #3A92DA</span>
+          <h2>Spine Design Chiropractic</h2>
+          <p>Jupiter, FL. Architectural obsidian and signature blue theme, angled transitions, real clinic reel + 3 real YouTube videos, CBP structural authority, and Complimentary Consultation &amp; Mini Massage CTA.</p>
+          <span class="cta">Open Spine Design Preview &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="pennridge/index.html">
+        <img src="pennridge/assets/img/welcome.webp" alt="Pennridge Wellness Center Perkasie PA">
+        <div class="card-body">
+          <span class="pill pill--pw">Botanical Sanctuary | Fraunces + Forest Green</span>
+          <h2>Pennridge Wellness Center</h2>
+          <p>Perkasie &amp; Blooming Glen, PA. Warm botanical serif and forest green theme, organic wave transition, multi-modality care showcase, 543-review proof marquee, and $19 First Visit CTA.</p>
+          <span class="cta">Open Pennridge Preview &rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      <span>Internal Preview Only (noindex, nofollow)</span>
+      <span>Concept by Local Ember</span>
+    </footer>
+  </main>
+</body>
+</html>
