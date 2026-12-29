@@ -72,3 +72,26 @@ footer .f-locs a{white-space:nowrap}
 }
 .phero .chips span,.topbar,.trust span{word-spacing:.14em}
 .eyebrow,h1,h2,h3{text-wrap:balance}
+/* hero v2: full-bleed massage photo blending out of the dark hero background (homepage + inner template) */
+.hero-blend{position:relative;overflow:hidden;isolation:isolate}
+.hero-blend .hero-media{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-blend .hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 42%}
+.hero-blend .hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#221f20 0%,#221f20 34%,rgba(40,33,41,.97) 40%,rgba(46,36,48,.88) 47%,rgba(52,33,54,.66) 55%,rgba(58,31,62,.38) 64%,rgba(58,31,62,.14) 74%,rgba(58,31,62,0) 84%)}
+.hero-blend>.wrap,.hero-blend .hero-grid{position:relative;z-index:2}
+.hero-blend .trust{z-index:2}
+.hero.hero-blend .hero-grid{display:block}
+.hero.hero-blend .hero-copy{max-width:600px}
+.phero.hero-blend .wrap{display:block}
+.phero.hero-blend .wrap>div{max-width:600px}
+@media (max-width:1100px){
+  .hero-blend{display:flex;flex-direction:column;align-items:stretch}
+  .hero-blend .hero-media{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:clamp(230px,46vw,400px);order:-1}
+  .hero-blend .hero-media img{object-position:58% 46%}
+  .hero-blend .hero-media:after{background:linear-gradient(180deg,rgba(34,31,32,0) 0%,rgba(34,31,32,0) 38%,rgba(34,31,32,.28) 58%,rgba(34,31,32,.72) 78%,rgba(34,31,32,.96) 92%,#221f20 100%)}
+  .hero.hero-blend .hero-copy,.phero.hero-blend .wrap>div{max-width:none}
+  .hero.hero-blend .hero-grid{padding-top:4px}
+  .hero.hero-blend .wrap{padding-top:4px;padding-bottom:32px}
+  .phero.hero-blend{padding-top:0}
+  .phero.hero-blend .wrap{padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.hero-blend .hero-media,.hero-blend .hero-media img{animation:none;transition:none;transform:none}}
