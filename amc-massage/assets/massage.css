@@ -95,3 +95,4 @@ footer .f-locs a{white-space:nowrap}
   .phero.hero-blend .wrap{padding-top:18px}
 }
 @media (prefers-reduced-motion:reduce){.hero-blend .hero-media,.hero-blend .hero-media img{animation:none;transition:none;transform:none}}
+@media (max-width:1100px){.hero.hero-blend,.phero.hero-blend{background:linear-gradient(180deg,#221f20 0%,#221f20 var(--hb,30%),#2e2430 60%,#3a1f3e 100%)}}
