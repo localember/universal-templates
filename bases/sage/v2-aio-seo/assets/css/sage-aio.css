@@ -1,0 +1,189 @@
+/* ============================================================
+   SAGE V2 AIO & SEO ADDITIONS
+   Layered cleanly on top of sage.css using Sage's exact tokens.
+   ============================================================ */
+
+/* Unified Meet the Doctors grid (single section, credentials on each card) */
+.docgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 32px);
+  margin-top: clamp(28px, 3.6vw, 44px);
+}
+@media (max-width: 860px) {
+  .docgrid { grid-template-columns: minmax(0, 1fr); }
+}
+.doccard {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 32px);
+  gap: 18px;
+}
+.doccard__top {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+@media (max-width: 520px) {
+  .doccard__top { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
+}
+.doccard__mono {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r);
+  background: radial-gradient(85% 110% at 80% 10%, rgba(110, 196, 47, .26), transparent 60%), linear-gradient(155deg, #177840 0%, var(--g-band) 55%, var(--g-deep) 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(26px, 2.8vw, 34px);
+  letter-spacing: -.02em;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+}
+.doccard__mono::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 6px;
+  background: var(--g-lite);
+}
+.doccard__name {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 27px);
+  line-height: 1.15;
+}
+.doccard__role {
+  margin: .35em 0 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--g-band);
+}
+.doccard__creds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.doccard__bio {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+.doccard__acts {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Explicit "Patient Review" label inside dark review cards (WCAG AA on --ink) */
+.rev__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.rev__head .rev__stars {
+  margin-bottom: 0;
+}
+.rev__tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--g-lite-txt);
+  background: rgba(110, 196, 47, .14);
+  border: 1px solid rgba(167, 224, 126, .28);
+  padding: .28em .7em;
+  border-radius: var(--r-pill);
+}
+
+/* Local office + lazy Google Map band */
+.loc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+}
+@media (max-width: 920px) {
+  .loc__grid { grid-template-columns: minmax(0, 1fr); }
+}
+.loc__nap {
+  margin-top: 1.5em;
+  display: grid;
+  gap: 12px;
+  font-style: normal;
+}
+.loc__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.loc__row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.loc__row a {
+  color: var(--g-band);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.loc__ic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 103, 54, .10);
+  color: var(--g-band);
+  margin-top: 2px;
+}
+.loc__areas {
+  margin-top: 1.3em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.loc__acts {
+  margin-top: 1.8em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.loc__map {
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  min-height: 410px;
+  background: var(--paper-2);
+}
+.loc__map iframe {
+  display: block;
+  width: 100%;
+  height: 410px;
+  border: 0;
+}
+@media (max-width: 640px) {
+  .loc__map, .loc__map iframe {
+    min-height: 380px;
+    height: 380px;
+  }
+}
+
+/* Answer-first quick summary callout in About */
+.aio__lead {
+  font-size: clamp(16.5px, 1.15vw, 18.5px);
+  line-height: 1.72;
+  color: var(--ink);
+  font-weight: 500;
+}

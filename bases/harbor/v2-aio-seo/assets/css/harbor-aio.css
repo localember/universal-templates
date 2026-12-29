@@ -1,0 +1,295 @@
+/* ============================================================================
+   HARBOR V2 AIO / SEO LAYER
+   Keeps V1 visual design identical; styles V2 additions in Harbor's exact tokens.
+   ============================================================================ */
+
+/* WCAG AA contrast fix for dark footer CLOSED hours (7.4:1 on #1a1a1b) */
+:root {
+  --har-closed: #ff8a8a;
+}
+
+/* Hero answer-first entity proof pills */
+.har-entity-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 18px;
+}
+.har-entity-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--har-white);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.har-entity-pills li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60b5ff;
+}
+
+/* Semantic <details>/<summary> FAQ pills styled identically to Brinka */
+details.har-faq__item {
+  display: block;
+}
+details.har-faq__item > summary.har-faq__q {
+  list-style: none;
+  cursor: pointer;
+}
+details.har-faq__item > summary.har-faq__q::-webkit-details-marker {
+  display: none;
+}
+details.har-faq__item[open] > summary.har-faq__q,
+details.har-faq__item[open] > summary.har-faq__q .har-faq__icon {
+  color: var(--har-cta);
+}
+details.har-faq__item[open] > summary.har-faq__q .har-faq__icon {
+  transform: rotate(180deg);
+}
+details.har-faq__item > .har-faq__a {
+  display: block;
+  grid-template-rows: unset;
+}
+details.har-faq__item > .har-faq__a p {
+  margin: 0;
+  padding: 4px 22px 18px;
+  color: var(--har-body);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+/* Review "Patient Review" label */
+.har-review__tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--har-cta);
+  color: var(--har-white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ONE "Meet the Doctors" section (in Harbor's visual language) */
+.har-doctors {
+  position: relative;
+  background: var(--har-white);
+  padding: var(--har-band-pad) var(--har-gut);
+}
+.har-doctors__inner {
+  max-width: var(--har-maxw);
+  margin: 0 auto;
+}
+.har-doctors__head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 42px;
+}
+.har-doctors__h {
+  margin: 8px 0 12px;
+  font-size: var(--har-t-facts-h);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--har-ink);
+  text-transform: uppercase;
+}
+.har-doctors__sub {
+  color: var(--har-body);
+  font-size: var(--har-base);
+  line-height: var(--har-lh-body);
+}
+.har-doctors__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--har-col-gap);
+}
+.har-doc {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 24px;
+  background: var(--har-white);
+  border: 1px solid #e2e2e2;
+  border-radius: var(--har-r-img);
+  box-shadow: var(--har-card-shadow);
+  padding: 28px;
+}
+.har-doc__photo {
+  width: 140px;
+  height: 140px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--har-white);
+  outline: 3px solid var(--har-cta);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+.har-doc__info {
+  flex: 1;
+  min-width: 0;
+}
+.har-doc__name {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--har-ink);
+}
+.har-doc__role {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--har-cta);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.har-doc__bio {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--har-body);
+}
+.har-doc__creds {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e5e5;
+}
+.har-doc__creds li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--har-body);
+}
+.har-doc__creds li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--har-cta);
+}
+
+/* Local section with embedded Google Map + Get Directions */
+.har-local {
+  position: relative;
+  background: #f6f7f8;
+  padding: var(--har-band-pad) var(--har-gut);
+}
+.har-local__inner {
+  max-width: var(--har-maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+.har-local__h {
+  margin: 8px 0 16px;
+  font-size: var(--har-t-facts-h);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--har-ink);
+}
+.har-local__lead {
+  margin: 0 0 20px;
+  color: var(--har-body);
+}
+.har-local__nap {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: var(--har-body);
+}
+.har-local__nap strong { color: var(--har-ink); }
+.har-local__nap a { color: var(--har-cta); font-weight: 700; }
+.har-local__nap a:hover { text-decoration: underline; }
+.har-local__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.har-local__mapwrap {
+  width: 100%;
+  border-radius: var(--har-r-img);
+  overflow: hidden;
+  box-shadow: var(--har-card-shadow);
+  background: #e2e2e2;
+}
+.har-local__map {
+  display: block;
+  width: 100%;
+  height: 400px;
+  border: 0;
+}
+
+/* Sticky Call + Book bar on phones */
+.har-mobbar {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .har-doctors__grid { grid-template-columns: 1fr; }
+  .har-local__inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .har-doc { flex-direction: column; align-items: center; text-align: center; }
+  .har-doc__creds { text-align: left; }
+  .har-local__map { height: 380px; }
+  body { padding-bottom: 68px; }
+  .har-mobbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--har-white);
+    border-top: 1px solid #d9d9d9;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.14);
+  }
+  .har-mobbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: var(--har-r-btn);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .har-mobbar__call {
+    background: var(--har-body);
+    color: var(--har-white);
+  }
+  .har-mobbar__book {
+    background: var(--har-cta);
+    color: var(--har-white);
+  }
+}
+
+/* Keyboard focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.har-flip__scene:focus-visible {
+  outline: 3px solid var(--har-cta);
+  outline-offset: 2px;
+}
