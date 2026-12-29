@@ -444,6 +444,7 @@ html{overflow-x:clip}
   .ei-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .ei-tile{padding:18px 10px 14px;border-radius:16px}
   .ei-tile__logo{height:76px}
+  .ei-logo[src*="blue-cross"],.ei-logo[src*="cigna"]{max-height:76px}
   .ei-word{font-size:19px}
   .ei-tile__net{font-size:11px;letter-spacing:.4px;padding:3px 8px}
   .ei-verify{padding:18px;flex-direction:column;align-items:stretch}
