@@ -1,0 +1,73 @@
+/* Anthony Massage concept: small additions on top of the AMC main design system (site.css unchanged) */
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plusjakartasans-500-600-700-800.woff2) format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-400-500-600-700.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+h1,h2{text-wrap:balance}
+.preview{background:var(--ink);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{display:block}
+.brand .bname{font-family:var(--head);font-weight:800;font-size:15px;line-height:1.1;color:var(--ink);border-left:2px solid var(--line);padding-left:12px;letter-spacing:.02em}
+.brand .bname small{display:block;font-weight:600;font-size:11px;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.hero h1{max-width:760px}
+.standin{font:600 12px var(--head);color:var(--slate);margin-top:8px}
+.hero .standin{position:absolute;right:14px;bottom:10px;z-index:3;color:rgba(255,255,255,.75);margin:0}
+.offer-grid.one{grid-template-columns:minmax(0,520px);justify-content:center}
+.loc .hrs{font-size:13.5px;color:var(--slate);margin:0 0 10px}
+.loc .note2{font-size:13px;color:var(--slate);margin:-4px 0 10px;font-style:italic}
+.tour-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tour-grid figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--frost);border:1px solid var(--line)}
+.tour-grid img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.tour-grid figcaption{font:600 13.5px var(--head);padding:10px 12px;color:var(--ink)}
+.member .ini{width:132px;height:132px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 40px var(--head);color:#fff;background:var(--purple)}
+.member p.bio{font-size:14.5px;color:var(--slate);margin:6px 0 0}
+.team-grid.four{grid-template-columns:repeat(4,1fr)}
+.rev .rl{display:inline-block;font:800 12px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.answer-note{background:var(--frost);border-left:5px solid var(--green);border-radius:10px;padding:18px 22px;margin:0 0 26px}
+.answer-note b{font-family:var(--head);display:block;margin-bottom:4px}
+.map-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:stretch}
+.map-grid .map-embed{margin-top:0}
+.map-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.map-pick button{font:700 14px var(--head);border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.map-pick button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.f-locs{columns:3;column-gap:24px;list-style:none;padding:0;margin:0}
+.f-locs li{break-inside:avoid;margin-bottom:6px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
+@media (max-width:1060px){
+  .tour-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid.four{grid-template-columns:repeat(2,1fr)}
+  .map-grid{grid-template-columns:1fr}
+  .f-locs{columns:2}
+}
+@media (max-width:760px){
+  .brand .bname{display:none}
+  .tour-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .tour-grid figcaption{font-size:12px;padding:8px}
+  .member .ini{width:92px;height:92px;font-size:30px}
+  .hero .standin{position:static;display:block;padding:0 18px 10px;text-align:right}
+  .f-locs{columns:1}
+}
+@media (max-width:860px){#insurance .grid{grid-template-columns:1fr !important;gap:24px !important}}
+@media (max-width:760px){.stories .rev-grid{grid-template-columns:1fr !important}}
+/* rev: AMC photos in heroes, layout fixes */
+.hero{background:linear-gradient(120deg,var(--ink) 0%,#2e2430 60%,#3a1f3e 100%)}
+.hero .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero-photo{margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.12);position:relative}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hero-photo figcaption{font:600 12.5px var(--head);color:rgba(255,255,255,.85);background:rgba(0,0,0,.45);padding:8px 12px}
+.team-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.team-grid.four>*{min-width:0}
+#insurance .ticks li{display:block;position:relative;padding-left:28px}
+#insurance .ticks li:before{position:absolute;left:0;top:4px;display:block}
+footer .f-grid.wide{grid-template-columns:1.2fr 1fr .9fr 1.9fr}
+footer .f-locs a{white-space:nowrap}
+@media (max-width:1060px){
+  .hero .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-photo{max-width:640px}
+  .team-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .f-grid.wide{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  footer .f-grid.wide{grid-template-columns:1fr}
+  .hero .hero-grid{padding-top:36px}
+}
+.phero .chips span,.topbar,.trust span{word-spacing:.14em}
