@@ -4,75 +4,135 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <title>Local Ember Flagship Design System | Two-Brand Proof</title>
+  <link rel="icon" href="data:,">
+  <title>Local Ember Flagship Homepage Concepts | 6 Design Options</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:ital,wght@0,600;1,500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; font-family: "DM Sans", system-ui, sans-serif;
-      background: radial-gradient(70% 80% at 15% 10%, rgba(58,146,218,0.16), transparent 60%), #0A0F14;
-      color: #F8FAFC; min-height: 100vh; display: grid; place-items: center; padding: 36px 20px;
+      background: #0A0F14; color: #F8FAFC; min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(58, 146, 218, 0.22), transparent 44%),
+        radial-gradient(circle at 88% 85%, rgba(45, 147, 80, 0.22), transparent 44%);
     }
-    .wrap { width: min(1060px, 100%); }
-    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #F5B800; margin-bottom: 12px; }
-    h1 { font-family: "Outfit", sans-serif; font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); letter-spacing: -0.03em; margin: 0 0 12px; line-height: 1.06; }
-    h1 em { font-family: "Fraunces", serif; font-style: italic; font-weight: 500; }
-    p.sub { color: #CBD5E1; max-width: 66ch; margin: 0 0 36px; font-size: 1.05rem; line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .wrap { width: min(1240px, 100% - 40px); margin: 0 auto; padding: 56px 0 72px; }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #F5B800; }
+    h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(2.1rem, 1.4rem + 2.5vw, 3.3rem); margin: 12px 0 14px; line-height: 1.06; max-width: 24ch; }
+    h1 em { font-style: italic; font-weight: 500; color: #FDE073; }
+    .sub { color: #CBD5E1; max-width: 68ch; font-size: 1.02rem; line-height: 1.65; margin: 0 0 42px; }
+    .clinic-block { margin-top: 40px; }
+    .clinic-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 22px; }
+    .clinic-head h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.65rem; margin: 0; }
+    .clinic-head span { font-size: 0.88rem; color: #94A3B8; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
     .card {
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
-      text-decoration: none; color: inherit; transition: transform 280ms cubic-bezier(0.22,1,0.36,1), border-color 280ms;
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px; overflow: hidden;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, background 280ms ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: #F5B800; }
-    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 20%; }
-    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .pill { display: inline-flex; width: fit-content; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
-    .pill--sd { background: rgba(58, 146, 218, 0.22); color: #93C5FD; }
-    .pill--pw { background: rgba(45, 147, 80, 0.24); color: #86EFAC; }
-    .card h2 { font-family: "Outfit", sans-serif; font-size: 1.55rem; margin: 0; }
-    .card p { margin: 0; color: #CBD5E1; font-size: 0.94rem; line-height: 1.55; }
-    .cta {
-      margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px;
-      font-weight: 800; color: #F5B800; font-size: 0.96rem;
+    .card:hover { transform: translateY(-6px); border-color: #F5B800; background: rgba(255, 255, 255, 0.07); }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #111827; }
+    .card-body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+    .pill-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .opt-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: #F5B800; color: #1A1A1A; }
+    .pill { font-size: 0.74rem; font-weight: 600; color: #CBD5E1; }
+    .card h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.28rem; margin: 0 0 8px; line-height: 1.2; }
+    .card p { color: #CBD5E1; font-size: 0.9rem; line-height: 1.55; margin: 0 0 18px; flex: 1; }
+    .cta { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; color: #F5B800; }
+    footer {
+      margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 0.86rem; color: #94A3B8;
     }
-    footer { margin-top: 36px; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: #94A3B8; }
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .footer-badge { color: #F8FAFC; font-weight: 600; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="eyebrow">Local Ember Flagship Homepage System</div>
-    <h1>One dynamic design system, <em>two distinct</em> clinic brands.</h1>
-    <p class="sub">Both homepages below run on the exact same shared system.css and system.js foundation, flexing through per-client palette, typography, geometry, StoryBrand narrative, and real clinic media.</p>
+    <div class="eyebrow">Local Ember Flagship Homepage Concepts</div>
+    <h1>Three distinct design directions, <em>two</em> real clinic brands.</h1>
+    <p class="sub">Six internal homepage concepts sharing one modular system (system.css + system.js + option modules). Each clinic is shown across Option A (Full-Bleed Crossfade), Option B (Editorial Split), and Option C (Immersive Dark Cinematic) so you can compare hero treatment, type pairing, pacing, and motion side by side.</p>
 
-    <div class="grid">
-      <a class="card" href="spine-design/index.html">
-        <img src="spine-design/assets/img/real-team.webp" alt="Spine Design Chiropractic Jupiter FL">
-        <div class="card-body">
-          <span class="pill pill--sd">Coastal-Modern | Outfit + Blue #3A92DA</span>
-          <h2>Spine Design Chiropractic</h2>
-          <p>Jupiter, FL. Architectural obsidian and signature blue theme, angled transitions, real clinic reel + 3 real YouTube videos, CBP structural authority, and Complimentary Consultation &amp; Mini Massage CTA.</p>
-          <span class="cta">Open Spine Design Preview &rarr;</span>
-        </div>
-      </a>
+    <section class="clinic-block" aria-labelledby="sd-heading">
+      <div class="clinic-head">
+        <h2 id="sd-heading">Spine Design Chiropractic</h2>
+        <span>Jupiter, FL | Complimentary Consultation &amp; Mini Massage | Blue #3A92DA</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="spine-design/index.html">
+          <img src="thumbs/sd-a.png" alt="Spine Design Option A preview">
+          <div class="card-body">
+            <div class="pill-row"><span class="opt-tag">Option A</span><span class="pill">Outfit + Fraunces</span></div>
+            <h3>Full-Bleed Crossfade</h3>
+            <p>Full-bleed photo crossfade hero with floating proof cards, clickable CTA marquee, vertical StoryBrand rail, expanding 4-panel services strip, and spine-mark parallax motifs.</p>
+            <span class="cta">Open Spine Design Option A &rarr;</span>
+          </div>
+        </a>
+        <a class="card" href="spine-design/option-b/index.html">
+          <img src="thumbs/sd-b.png" alt="Spine Design Option B preview">
+          <div class="card-body">
+            <div class="pill-row"><span class="opt-tag">Option B</span><span class="pill">Cormorant + Jakarta</span></div>
+            <h3>Editorial Split</h3>
+            <p>Warm paper split hero with framed clinic video, clickable CTA marquee, numbered StoryBrand chapters, sticky-scroll 3-step story, spine-mark dividers, and vertical quote ticker.</p>
+            <span class="cta">Open Spine Design Option B &rarr;</span>
+          </div>
+        </a>
+        <a class="card" href="spine-design/option-c/index.html">
+          <img src="thumbs/sd-c.png" alt="Spine Design Option C preview">
+          <div class="card-body">
+            <div class="pill-row"><span class="opt-tag">Option C</span><span class="pill">Syne + Inter</span></div>
+            <h3>Immersive Dark Cinematic</h3>
+            <p>Full-viewport obsidian video hero with clickable CTA marquee, parallax glass cards, drag-and-snap services gallery, bento team grid, spine-mark watermarks, and opposing marquee.</p>
+            <span class="cta">Open Spine Design Option C &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
 
-      <a class="card" href="pennridge/index.html">
-        <img src="pennridge/assets/img/welcome.webp" alt="Pennridge Wellness Center Perkasie PA">
-        <div class="card-body">
-          <span class="pill pill--pw">Botanical Sanctuary | Fraunces + Forest Green</span>
-          <h2>Pennridge Wellness Center</h2>
-          <p>Perkasie &amp; Blooming Glen, PA. Warm botanical serif and forest green theme, organic wave transition, multi-modality care showcase, 543-review proof marquee, and $19 First Visit CTA.</p>
-          <span class="cta">Open Pennridge Preview &rarr;</span>
-        </div>
-      </a>
-    </div>
+    <section class="clinic-block" aria-labelledby="pw-heading">
+      <div class="clinic-head">
+        <h2 id="pw-heading">Pennridge Wellness Center</h2>
+        <span>Perkasie &amp; Blooming Glen, PA | $19 First Visit | Botanical Forest Green</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="pennridge/index.html">
+          <img src="thumbs/pw-a.png" alt="Pennridge Option A preview">
+          <div class="card-body">
+            <div class="pill-row"><span class="opt-tag">Option A</span><span class="pill">Fraunces + Manrope</span></div>
+            <h3>Full-Bleed Crossfade</h3>
+            <p>Botanical photo crossfade hero with floating proof cards, clickable CTA marquee, StoryBrand timeline rail, expanding services strip, tree-mark parallax motifs, and 543-review marquee.</p>
+            <span class="cta">Open Pennridge Option A &rarr;</span>
+          </div>
+        </a>
+        <a class="card" href="pennridge/option-b/index.html">
+          <img src="thumbs/pw-b.png" alt="Pennridge Option B preview">
+          <div class="card-body">
+            <div class="pill-row"><span class="opt-tag">Option B</span><span class="pill">Instrument Serif + Work Sans</span></div>
+            <h3>Editorial Split</h3>
+            <p>Warm paper split hero with arched Ken Burns portrait frame, clickable CTA marquee, numbered chapters, sticky-scroll 3-step story, tree-mark dividers, and vertical quote ticker.</p>
+            <span class="cta">Open Pennridge Option B &rarr;</span>
+          </div>
+        </a>
+        <a class="card" href="pennridge/option-c/index.html">
+          <img src="thumbs/pw-c.png" alt="Pennridge Option C preview">
+          <div class="card-body">
+            <div class="pill-row"><span class="opt-tag">Option C</span><span class="pill">Playfair Display + Jakarta</span></div>
+            <h3>Immersive Dark Cinematic</h3>
+            <p>Full-viewport forest-night hero with clickable CTA marquee, parallax glass cards, horizontal scroll-snap services gallery, bento Who We Are grid, tree-mark watermarks, and opposing marquee.</p>
+            <span class="cta">Open Pennridge Option C &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
 
     <footer>
       <span>Internal Preview Only (noindex, nofollow)</span>
-      <span>Concept by Local Ember</span>
+      <span class="footer-badge">Concept by Local Ember</span>
     </footer>
   </main>
 </body>

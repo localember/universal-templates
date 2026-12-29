@@ -110,6 +110,18 @@
     });
   }
 
+
+  /* 2b. Safety fallback: never leave any reveal-pending element hidden if IO lags or on full-page capture */
+  function revealVisibleOrAll(forceAll) {
+    $$(".reveal.reveal-pending:not(.is-in)").forEach(function (el) {
+      if (forceAll || el.getBoundingClientRect().top < window.innerHeight * 1.15) {
+        el.classList.add("is-in");
+      }
+    });
+  }
+  window.addEventListener("scroll", function () { revealVisibleOrAll(false); }, { passive: true });
+  setTimeout(function revealSafety() { revealVisibleOrAll(true); }, 1800);
+
   /* 3. Gentle rAF-throttled Parallax on decorative washes & logo watermarks (+/-56px) */
   var plxEls = $$("[data-parallax]");
   var ticking = false;

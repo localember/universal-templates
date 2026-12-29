@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Local Ember Flagship System - Dynamic Brand Motion & Motifs (dynamic-brand.css)
+   Applies across Options A, B, and C: layered moving brand mesh gradients,
+   drifting photo washes, real extracted brand-mark watermarks and dividers,
+   clickable horizontal CTA marquee (with hover/focus pause and static
+   reduced-motion fallback), and staggered editorial section layouts.
+   Zero animation libraries; transform/opacity/clip-path only.
+   ========================================================================== */
+
+/* ---------- 1. Layered Moving Brand Mesh & Photo Wash ---------- */
+.section { position: relative; overflow: hidden; }
+
+.bg-mesh-live {
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    radial-gradient(circle at 18% 24%, var(--brand-glow) 0%, transparent 42%),
+    radial-gradient(circle at 82% 72%, rgba(245, 184, 0, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 52% 48%, var(--brand-glow) 0%, transparent 50%);
+  animation: meshFloat 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.section--night .bg-mesh-live {
+  opacity: 0.72;
+  background:
+    radial-gradient(circle at 22% 28%, var(--brand-glow) 0%, transparent 46%),
+    radial-gradient(circle at 78% 76%, rgba(245, 184, 0, 0.18) 0%, transparent 44%);
+}
+@keyframes meshFloat {
+  0% { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+  50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.05); }
+  100% { transform: translate3d(-1.5%, 2%, 0) scale(1.02); }
+}
+
+.bg-photo-drift {
+  position: absolute;
+  inset: -10% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.085;
+  filter: saturate(0.85);
+  animation: photoDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.section--night .bg-photo-drift { opacity: 0.18; }
+@keyframes photoDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1.03); }
+  100% { transform: translate3d(-2%, -1.5%, 0) scale(1.09); }
+}
+
+/* ---------- 2. Real Extracted Brand-Mark Watermarks & Dividers ---------- */
+.brand-mark-wm {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.11;
+  width: clamp(130px, 14vw, 240px);
+  height: auto;
+  transform: translate3d(0, var(--plx, 0px), 0);
+  will-change: transform;
+}
+.brand-mark-wm--right { right: clamp(12px, 3vw, 48px); top: 14%; }
+.brand-mark-wm--left { left: clamp(12px, 3vw, 48px); bottom: 10%; }
+.section--night .brand-mark-wm { opacity: 0.16; }
+
+.mark-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px var(--gutter);
+  background: transparent;
+  position: relative;
+  z-index: 3;
+}
+.mark-divider::before,
+.mark-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 340px;
+  background: linear-gradient(90deg, transparent, var(--brand-primary-vivid), transparent);
+  opacity: 0.45;
+}
+.mark-divider__badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-primary-vivid);
+  box-shadow: 0 6px 20px rgba(10, 15, 20, 0.1);
+  padding: 7px;
+  animation: markBreath 5.5s ease-in-out infinite alternate;
+}
+.mark-divider__badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@keyframes markBreath {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.07) translateY(-2px); }
+}
+
+/* ---------- 3. Clickable Horizontal CTA Marquee Row ---------- */
+.cta-marquee {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-night);
+  color: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px 0;
+  z-index: 5;
+}
+.cta-marquee::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--surface-night) 0%, transparent 7%, transparent 93%, var(--surface-night) 100%);
+  z-index: 2;
+}
+.cta-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: max-content;
+  animation: ctaMarqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+.cta-marquee:hover .cta-marquee__track,
+.cta-marquee:focus-within .cta-marquee__track {
+  animation-play-state: paused;
+}
+@keyframes ctaMarqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.cta-marquee__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 200ms var(--ease-expo), background 200ms ease, border-color 200ms ease;
+}
+.cta-marquee__pill:hover,
+.cta-marquee__pill:focus-visible {
+  transform: translateY(-2px);
+}
+.cta-marquee__pill--gold {
+  background: var(--cta-gold);
+  color: var(--cta-ink);
+  box-shadow: 0 4px 16px rgba(245, 184, 0, 0.3);
+}
+.cta-marquee__pill--gold:hover { background: var(--cta-gold-hover); }
+.cta-marquee__pill--outline {
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+}
+.cta-marquee__pill--outline:hover {
+  border-color: var(--cta-gold);
+  background: rgba(255, 255, 255, 0.14);
+}
+.cta-marquee__sep {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  opacity: 0.85;
+  flex: 0 0 auto;
+}
+
+/* ---------- 4. Brand-Mark Enhanced CTA Strip Variant ---------- */
+.cta-strip--mark {
+  background: linear-gradient(115deg, var(--surface-night) 0%, var(--brand-accent) 55%, var(--brand-primary-dark) 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+.cta-strip__mark-bg {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 150%;
+  width: auto;
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- 5. Distinct Non-Repeating Layout Upgrades ---------- */
+/* Asymmetric StoryBrand Split Rail (replaces generic 3-card row in Option A) */
+.story-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+.story-rail__lead-card {
+  position: relative;
+  padding: clamp(1.8rem, 3vw, 2.75rem);
+  border-radius: 26px;
+  background: linear-gradient(150deg, var(--surface-night) 0%, var(--brand-accent) 100%);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+.story-rail__lead-card .eyebrow { color: #FDE073; }
+.story-rail__lead-card h2 { color: #FFFFFF; margin-bottom: 14px; }
+.story-rail__lead-card p { color: rgba(241, 245, 249, 0.9); margin: 0 0 22px; font-size: 1rem; }
+.story-rail__steps {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-left: 28px;
+  border-left: 2px solid var(--brand-primary-vivid);
+}
+.story-rail__node {
+  position: relative;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  transition: transform 280ms var(--ease-expo), border-color 280ms ease;
+}
+.story-rail__node:hover { transform: translateX(8px); border-color: var(--brand-primary-vivid); }
+.story-rail__node::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cta-gold);
+  border: 3px solid var(--brand-primary);
+}
+.story-rail__node h3 { font-size: 1.2rem; margin-bottom: 6px; color: var(--ink); }
+.story-rail__node p { margin: 0; font-size: 0.93rem; color: var(--ink-2); }
+
+/* Staggered Editorial Team Showcase (breaks rigid 4-col grid symmetry) */
+.team-grid.team-stagger .team-card:nth-child(even) {
+  transform: translateY(18px);
+}
+.team-grid.team-stagger {
+  padding-bottom: 22px;
+}
+
+/* ---------- 6. Reduced Motion & Pause Motion Support ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bg-mesh-live,
+  .bg-photo-drift,
+  .mark-divider__badge,
+  .cta-marquee__track {
+    animation: none !important;
+  }
+  .cta-marquee::before { display: none; }
+  .cta-marquee__track {
+    width: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+  .cta-marquee__track .is-dup { display: none !important; }
+}
+html.motion-off .bg-mesh-live,
+html.motion-off .bg-photo-drift,
+html.motion-off .mark-divider__badge,
+html.motion-off .cta-marquee__track {
+  animation: none !important;
+}
+html.motion-off .cta-marquee::before { display: none; }
+html.motion-off .cta-marquee__track {
+  width: auto;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 16px;
+}
+html.motion-off .cta-marquee__track .is-dup { display: none !important; }
+
+@media (max-width: 900px) {
+  .story-rail { grid-template-columns: 1fr; }
+  .team-grid.team-stagger .team-card:nth-child(even) { transform: none; }
+}
