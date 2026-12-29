@@ -1,7 +1,4 @@
 /* Elite Integrated Health - Apex Design System (Baseline + AIO/SEO + Animations) */
-@font-face{font-family:"Outfit";src:url("../fonts/Outfit_Local.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"DM Sans";src:url("../fonts/DMSans_Local.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"DM Sans";src:url("../fonts/DMSans_Italic_Local.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 
 :root{
   /* Elite Integrated Health brand tokens from eliteinthealth.com & 2026 logo */
@@ -409,4 +406,50 @@ body.sd-anim-ready [data-entrance].is-in{opacity:1;transform:none}
   .cond{padding:16px}
   .logo__name{font-size:17px}
   .logo__sub{font-size:9px}
+}
+
+/* Rev 4: Insurance section (Section Library: Insurance We Accept, variant A Logo Wall). Classes prefixed ei- */
+html{overflow-x:clip}
+.ei-ins{scroll-margin-top:80px}
+.ei-grid{display:grid;gap:18px;grid-template-columns:repeat(6,1fr);list-style:none;margin:0;padding:0}
+.ei-tile{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 18px 18px;box-shadow:0 1px 2px rgba(11,18,25,.04);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease}
+.ei-tile:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}
+.ei-tile__logo{display:flex;align-items:center;justify-content:center;width:100%;height:104px}
+.ei-logo{max-width:78%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ei-logo[src*="blue-cross"]{max-height:104px;max-width:136px}
+.ei-logo[src*="cigna"]{max-height:100px;max-width:112px}
+.ei-logo[src*="aetna"]{max-width:88%}
+.ei-word{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;color:#1f3a5f;font-size:24px;line-height:1.15;letter-spacing:-.3px;text-align:center}
+.ei-word span+span{color:var(--blue-deep)}
+/* Logos are full color at rest and turn gray on hover or keyboard focus */
+.ei-logo,.ei-word{filter:none;opacity:1;transition:filter .35s ease,opacity .35s ease}
+@media (hover:hover){
+  .ei-tile:hover{transform:translateY(-3px);border-color:#bcd9ee;box-shadow:0 16px 34px rgba(3,100,159,.12)}
+  .ei-tile:hover .ei-logo,.ei-tile:hover .ei-word{filter:grayscale(1);opacity:.78}
+}
+.ei-tile:focus-within{transform:translateY(-3px);border-color:#bcd9ee;box-shadow:0 16px 34px rgba(3,100,159,.12)}
+.ei-tile:focus-within .ei-logo,.ei-tile:focus-within .ei-word{filter:grayscale(1);opacity:.78}
+.ei-tile__net{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.ei-tile__net--in{background:#e3f1fb;color:#024e7d}
+.ei-tile__net--out{background:#eef1f4;color:#3f4a57}
+.ei-verify{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;background:var(--mist);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 24px}
+.ei-verify__text{display:flex;align-items:center;gap:14px}
+.ei-verify__text p{margin:0;font-size:17px;color:var(--ink)}
+.ei-verify__text a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ei-verify__ico{flex:none;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--blue-deep);color:#fff}
+.ei-btn-outline{background:#fff;color:var(--blue-deep);border-color:var(--blue-deep)}
+.ei-btn-outline:hover{background:var(--blue-deep);color:#fff;transform:translateY(-1px)}
+@media (max-width:1080px){.ei-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+  .ei-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .ei-tile{padding:18px 10px 14px;border-radius:16px}
+  .ei-tile__logo{height:76px}
+  .ei-word{font-size:19px}
+  .ei-tile__net{font-size:11px;letter-spacing:.4px;padding:3px 8px}
+  .ei-verify{padding:18px;flex-direction:column;align-items:stretch}
+  .ei-verify .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ei-tile,.ei-logo,.ei-word{transition:none}
+  .ei-tile:hover,.ei-tile:focus-within{transform:none}
 }
