@@ -1,0 +1,166 @@
+/* Insurance section options for Elite Integrated Health. Uses the elite-apex brand tokens. */
+
+/* ---------- Preview chrome ---------- */
+.opt-bar{position:sticky;top:0;z-index:150;background:rgba(11,18,25,.96);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.opt-bar__in{width:min(1240px,100% - 32px);margin-inline:auto;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.opt-bar__title{margin:0;font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:-.2px;color:#fff;line-height:1.25}
+.opt-bar__nav{display:flex;gap:8px;flex:none}
+.opt-bar__nav a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:16px;transition:background-color .2s ease,border-color .2s ease}
+.opt-bar__nav a:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.opt-bar :focus-visible,.ins-c :focus-visible{outline-color:var(--blue-soft)}
+.opt-label{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:34px 0 18px;scroll-margin-top:72px}
+.opt-tag{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.opt-desc{font-size:14.5px;color:#4b5563}
+.ins{padding-top:72px}
+.ins h2{font-size:clamp(30px,3.4vw,46px)}
+
+.review{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;align-items:start;margin-top:22px;margin-bottom:26px;padding:20px 22px;border:1px dashed #b8c5d3;border-radius:16px;background:#fbfcfd}
+.review__pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;grid-row:span 2}
+.review__picked{font-size:13px;font-weight:700;color:#0f6b3a;visibility:hidden}
+.review.is-picked{border-style:solid;border-color:var(--blue-deep);box-shadow:0 0 0 3px rgba(4,126,199,.15)}
+.review.is-picked .review__picked{visibility:visible}
+.pick-btn[aria-pressed="true"]{background:#0f6b3a;box-shadow:none}
+.review__label{font-size:14px;font-weight:700;color:var(--ink)}
+.review__notes{width:100%;min-height:84px;resize:vertical;border:1px solid #b8c5d3;border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;color:var(--ink);background:#fff}
+.summary{margin-top:40px;margin-bottom:40px;padding:32px;border-radius:var(--radius);background:var(--mist);text-align:center}
+.summary h2{font-size:28px;margin-bottom:8px}
+.summary__status{margin:14px 0 0;min-height:1.7em;font-weight:500;color:var(--ink)}
+.summary__fallback{width:100%;margin-top:12px;font:inherit;font-size:15px;padding:10px;border:1px solid #b8c5d3;border-radius:12px}
+.opt-foot{background:var(--ink);padding:26px 0}
+.opt-foot .demo-note{margin:0}
+
+/* ---------- Shared insurer tiles ---------- */
+.ins-grid{display:grid;gap:18px}
+.ins-tile{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 18px 18px;box-shadow:0 1px 2px rgba(11,18,25,.04);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease}
+.ins-tile__logo{display:flex;align-items:center;justify-content:center;width:100%;height:92px}
+.ins-a .ins-tile__logo{height:104px}
+.ins-a .ins-logo[src*="blue-cross"]{max-height:104px;max-width:136px}
+.ins-a .ins-logo[src*="cigna"]{max-height:100px;max-width:112px}
+.ins-a .ins-word{font-size:24px}
+.ins-logo{max-width:78%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ins-logo[src*="blue-cross"]{max-height:92px;max-width:120px}
+.ins-logo[src*="cigna"]{max-height:88px;max-width:100px}
+.ins-logo[src*="aetna"]{max-width:88%}
+.ins-a .ins-logo,.ins-a .ins-word{ }
+.ins-word{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;color:#1f3a5f;font-size:22px;line-height:1.15;letter-spacing:-.3px;text-align:center}
+.ins-word span+span{color:var(--blue-deep)}
+.ins-tile__net{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.ins-tile__net--in{background:#e3f1fb;color:#024e7d}
+.ins-tile__net--out{background:#eef1f4;color:#3f4a57}
+
+/* ---------- Option A: logo wall ---------- */
+.ins-grid--wall{grid-template-columns:repeat(6,1fr)}
+.ins-a .ins-logo,.ins-a .ins-word{filter:grayscale(1);opacity:.78;transition:filter .35s ease,opacity .35s ease}
+.ins-a .ins-tile:hover,.ins-a .ins-tile:focus-within{transform:translateY(-3px);border-color:#bcd9ee;box-shadow:0 16px 34px rgba(3,100,159,.12)}
+.ins-a .ins-tile:hover .ins-logo,.ins-a .ins-tile:hover .ins-word{filter:none;opacity:1}
+.verify-strip{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;background:var(--mist);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 24px}
+.verify-strip__text{display:flex;align-items:center;gap:14px}
+.verify-strip__text p{margin:0;font-size:17px;color:var(--ink)}
+.verify-strip__text a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.verify-strip__ico{flex:none;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--blue-deep);color:#fff}
+.btn--outline{background:#fff;color:var(--blue-deep);border-color:var(--blue-deep)}
+.btn--outline:hover{background:var(--blue-deep);color:#fff;transform:translateY(-1px)}
+
+/* ---------- Option B: split explainer ---------- */
+.ins-b__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.ins-b h2{margin-bottom:16px}
+.ins-b__lead{font-size:18px;max-width:540px}
+.ins-b__sub{font-size:20px;margin:26px 0 16px}
+.ins-steps{display:grid;gap:0;position:relative}
+.ins-steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;position:relative;padding-bottom:20px}
+.ins-steps li:last-child{padding-bottom:0}
+.ins-steps li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:#cfe3f2}
+.ins-steps__n{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--blue-deep);color:var(--blue-deep);font-family:var(--head);font-weight:700;font-size:18px;display:inline-flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.ins-steps strong{display:block;color:var(--ink);font-size:17px;margin-top:8px}
+.ins-steps p{margin:2px 0 0;font-size:15.5px}
+.ins-b__actions{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:30px}
+.ins-call{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-size:15.5px}
+.ins-call svg{color:var(--blue-deep);flex:none}
+.ins-call strong{color:var(--blue-deep);white-space:nowrap}
+.ins-call:hover strong{text-decoration:underline;text-underline-offset:3px}
+.ins-b__panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 24px 50px rgba(11,18,25,.08);display:grid;gap:24px}
+.ins-group__label{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot--in{background:var(--blue)}
+.dot--out{background:#8a97a6}
+.ins-grid--panel{grid-template-columns:repeat(2,1fr);gap:14px}
+.ins-tile--plain{padding:18px;background:var(--mist);border-color:#e6edf3;box-shadow:none}
+.ins-tile--plain .ins-tile__logo{height:80px}
+
+/* ---------- Option C: moving logo band ---------- */
+.ins-c__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.ins-c h2{margin-bottom:14px}
+.ins-c__copy>p{color:#c7d4e2;font-size:17.5px}
+.ins-checks{display:grid;gap:14px;margin:22px 0 30px}
+.ins-checks li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;color:#e2e8f0;font-size:16.5px}
+.ins-checks strong{color:#fff}
+.ins-checks a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ins-checks__ico{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(56,163,224,.18);color:var(--blue-soft);border:1px solid rgba(56,163,224,.4)}
+.ins-c__media{min-width:0}
+.mq{position:relative;border-radius:24px;background:linear-gradient(180deg,#111b25,#0e1720);border:1px solid rgba(255,255,255,.08);padding:26px 0 20px}
+.mq__viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq__track{display:flex;width:max-content;animation:mqScroll 38s linear infinite}
+.mq.is-paused .mq__track,.mq:hover .mq__track,.mq:focus-within .mq__track{animation-play-state:paused}
+@keyframes mqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq__list{display:flex;gap:18px;padding-right:18px}
+.mq-item{flex:none;width:210px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:18px;padding:22px 16px 16px}
+.mq-item__logo{display:flex;align-items:center;justify-content:center;width:100%;height:84px}
+.mq-item .ins-word{font-size:21px}
+.mq-item__net{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.mq-item__net--in{background:#e3f1fb;color:#024e7d}
+.mq-item__net--out{background:#eef1f4;color:#3f4a57}
+.mq__pause{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0 26px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:transparent;color:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.mq__pause:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.mq__pause .ico-play{display:none}
+.mq__pause[aria-pressed="true"] .ico-play{display:block}
+.mq__pause[aria-pressed="true"] .ico-pause{display:none}
+.mq-static{display:none;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .ins-grid--wall{grid-template-columns:repeat(3,1fr)}
+  .ins-b__grid,.ins-c__grid{gap:40px}
+}
+@media (max-width:900px){
+  .ins-b__grid,.ins-c__grid{grid-template-columns:1fr}
+  .ins-c__media{order:2}
+  .mq-static{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .opt-bar__in{min-height:56px;padding:6px 0}
+  .opt-bar__title{font-size:14px}
+  .opt-bar__nav a{width:40px;height:40px}
+  .opt-label{padding:26px 0 14px;scroll-margin-top:68px}
+  .ins{padding-top:48px}
+  .wrap{width:min(1160px,100% - 32px)}
+  .ins-grid--wall{grid-template-columns:repeat(2,1fr);gap:12px}
+  .ins-tile{padding:18px 10px 14px;border-radius:16px}
+  .ins-tile__logo{height:76px}
+  .ins-word{font-size:19px}
+  .ins-tile__net{font-size:11px;letter-spacing:.4px;padding:3px 8px}
+  .verify-strip{padding:18px;flex-direction:column;align-items:stretch}
+  .verify-strip .btn{width:100%}
+  .ins-b__panel{padding:18px;border-radius:20px}
+  .ins-grid--panel{gap:10px}
+  .ins-tile--plain{padding:14px 8px}
+  .ins-tile--plain .ins-tile__logo{height:70px}
+  .ins-b__actions .btn{width:100%}
+  .review{grid-template-columns:1fr;padding:16px}
+  .review__pick{grid-row:auto;flex-direction:row;align-items:center;gap:12px}
+  .mq-item{width:180px}
+  .mq-static{grid-template-columns:repeat(2,1fr);gap:12px}
+  .mq-static .mq-item{width:auto}
+  .summary{padding:24px 18px}
+}
+
+/* Touch devices have no hover, so show Option A logos in full color there */
+@media (hover:none){
+  .ins-a .ins-logo,.ins-a .ins-word{filter:none;opacity:1}
+}
+
+/* Reduced motion: Option C falls back to a static grid */
+@media (prefers-reduced-motion:reduce){
+  .mq{display:none}
+  .mq-static{display:grid}
+  .mq__track{animation:none}
+}
