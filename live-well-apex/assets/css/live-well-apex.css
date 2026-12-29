@@ -68,6 +68,7 @@ ul{margin:0;padding:0;list-style:none}
 
 .logo{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;flex:none}
 .logo__img{height:44px;width:auto;display:block}
+@media (min-width:901px){.site-header .logo__img{height:60px}}
 .logo__img--color{display:none}
 .site-header.is-sticky-light .logo__img--light{display:none}
 .site-header.is-sticky-light .logo__img--color{display:block}
