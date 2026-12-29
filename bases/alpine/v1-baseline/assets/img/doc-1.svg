@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Doctor portrait placeholder">
+  <rect width="400" height="500" fill="#E6EEF2"/>
+  <circle cx="200" cy="185" r="64" fill="#CBD8E0"/>
+  <path d="M84 440 C84 345 135 292 200 292 C265 292 316 345 316 440 Z" fill="#CBD8E0"/>
+  <rect x="150" y="424" width="100" height="36" rx="18" fill="#176D8C"/>
+  <text x="200" y="448" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#FFFFFF">LH</text>
+</svg>

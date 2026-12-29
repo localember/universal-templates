@@ -1,0 +1,257 @@
+/* ============================================================================
+   ALPINE V2 — AIO, SEO, WCAG AA Contrast & Mobile Action Bar Layer
+   Layered on top of alpine.css without altering Alpine's visual design.
+   ============================================================================ */
+
+/* 1. WCAG AA contrast refinements (visually identical slate/silver family, >= 4.5:1) */
+:root {
+  --alp-muted: #475569; /* Slate-600: 6.8:1 on Frost #F1F4F7, 7.2:1 on Snow #F9FAFB */
+}
+.alp-band--ink .alp-why__sub,
+.alp-band--ink .alp-whystat__l,
+.alp-band--ink .alp-whyfeat__text,
+.alp-footer__blurb,
+.alp-footer__nap p,
+.alp-footer__list a,
+.alp-fhours__time,
+.alp-footer__legal a,
+.alp-footer__copy {
+  color: #CBD5E1;
+}
+.alp-footer__list a:hover,
+.alp-footer__legal a:hover {
+  color: #FFFFFF;
+}
+.alp-footer__col h3 {
+  font-family: var(--alp-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--alp-sky);
+  margin: 0 0 16px;
+}
+.alp-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+}
+.alp-hours__time--closed {
+  color: #64748B;
+}
+.alp-fhours__time--closed {
+  color: #94A3B8;
+}
+
+/* 2. Hero answer-first intro paragraph */
+.alp-hero__eyebrow {
+  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.75);
+}
+.alp-hero__sub {
+  max-width: 600px;
+  margin: 14px 0 24px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(15, 23, 42, 0.75);
+}
+
+/* 3. Meet the Doctors cards — credentials & concise bio in Alpine's visual language */
+.alp-teamcard__creds {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--alp-primary-deep);
+}
+.alp-teamcard__bio {
+  display: block;
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--alp-text);
+  font-weight: 400;
+}
+
+/* 4. Patient Review label on review cards */
+.alp-story__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--alp-muted);
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+}
+
+/* 5. Native <details>/<summary> FAQ styling matching Alpine's exact FAQ card design */
+details.alp-faq__item {
+  border: 1px solid var(--alp-line);
+  border-radius: 12px;
+  background: var(--alp-bg);
+  transition: border-color var(--alp-dur) ease, box-shadow var(--alp-dur) ease;
+}
+details.alp-faq__item[open] {
+  border-color: var(--alp-heading);
+}
+details.alp-faq__item > summary.alp-faq__q {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 24px;
+  font-family: var(--alp-font-head);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--alp-heading);
+  text-align: left;
+}
+details.alp-faq__item > summary.alp-faq__q::-webkit-details-marker {
+  display: none;
+}
+details.alp-faq__item > summary.alp-faq__q:focus-visible {
+  outline: 2px solid var(--alp-primary);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+details.alp-faq__item > summary.alp-faq__q .alp-faq__toggle::after {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--alp-frost);
+  color: var(--alp-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background var(--alp-dur) ease, color var(--alp-dur) ease;
+}
+details.alp-faq__item[open] > summary.alp-faq__q .alp-faq__toggle::after {
+  content: "-";
+  background: var(--alp-primary-10);
+  color: var(--alp-primary-deep);
+}
+details.alp-faq__item > .alp-faq__a {
+  display: block;
+  padding: 0 24px 20px;
+}
+
+/* 6. Get Directions button in Find Our Office */
+.alp-visit__actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 7. Concept by Local Ember footer badge */
+.alp-footer__concept-wrap {
+  text-align: center;
+  margin-top: 12px;
+}
+.alp-footer__concept {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--alp-white-25);
+  background: var(--alp-white-6);
+  color: #CBD5E1;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* 8. Sticky Call + Book bar on phones (<= 767px) */
+.alp-mobile-bar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .alp-header__inner {
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .alp-header__brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .alp-header__logo {
+    height: 32px;
+    width: auto;
+    max-width: 175px;
+  }
+  .alp-header__cta {
+    flex: 0 0 auto;
+  }
+  .alp-btn--header {
+    padding: 10px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .alp-menu-toggle {
+    flex: 0 0 auto;
+  }
+  .alp-hero__slide--first {
+    background-image: url("../img/hero-1-800.webp") !important;
+  }
+  .alp-hero__sub {
+    font-size: 15px;
+    margin: 10px 0 18px;
+  }
+  .alp-mobile-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--alp-white-15);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+  }
+  .alp-mobile-bar__btn {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    font-family: var(--alp-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .alp-mobile-bar__call {
+    background: #FFFFFF;
+    color: var(--alp-heading);
+  }
+  .alp-mobile-bar__book {
+    background: var(--alp-primary);
+    color: #FFFFFF;
+  }
+  .alp-footer {
+    padding-bottom: 84px;
+  }
+}
+
+/* 9. Reduced motion support across all interactive transitions & Ken Burns */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
