@@ -164,3 +164,6 @@
   .mq-static{display:grid}
   .mq__track{animation:none}
 }
+
+html,body{overflow-x:clip}
+[class*="ins-opt"],section{overflow-x:clip}
